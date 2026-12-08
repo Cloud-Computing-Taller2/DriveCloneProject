@@ -54,12 +54,12 @@ resource "aws_s3_bucket_cors_configuration" "storage_cors" {
   }
 }
 
-resource "aws_sqs_queue" "dlq" {
+resource "aws_sqs_queue" "dlq" { # Dead-letter queue stores jobs that fails in maxReceiveCount=3 times, prevents repeated failures from blocking processing
   name                      = "${var.queue_name}-dlq"
   message_retention_seconds = 1209600 # 14 days for debugging failed jobs
 }
 
-resource "aws_sqs_queue" "main" { ## why 2 ?
+resource "aws_sqs_queue" "main" { ## 
   name                       = var.queue_name
   visibility_timeout_seconds = 30
   message_retention_seconds  = 86400

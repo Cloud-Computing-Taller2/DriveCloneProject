@@ -33,7 +33,7 @@ services:
   api:
     build: &backend-build
       context: ./backend
-      dockerfile: DockerFile
+      dockerfile: Dockerfile
     image: driveclone-backend:local
     restart: unless-stopped
     env_file: .env
@@ -46,7 +46,7 @@ services:
       localstack:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://localhost:3000/health"]
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/health"]
       interval: 10s
       timeout: 3s
       retries: 5
@@ -69,7 +69,7 @@ services:
       localstack:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://localhost:3001/health"]
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3001/health"]
       interval: 10s
       timeout: 3s
       retries: 5
@@ -85,7 +85,7 @@ services:
       - "5432:5432"
     volumes:
       - db_data:/var/lib/postgresql/data
-      - ./db/migrations:/docker-entrypoint-initdb.d:ro
+      - ./backend/dev/db:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U drive -d driveclone"]
       interval: 5s

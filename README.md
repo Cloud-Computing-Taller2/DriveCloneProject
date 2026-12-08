@@ -16,6 +16,16 @@ cd infra && terraform init && terraform apply -auto-approve && cd ..
 # AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY). Use `terraform -chdir=infra output -raw <name>`.
 docker compose up -d --build --wait
 ```
+## or
+```bash
+
+
+docker compose up -d db localstack --wait
+terraform -chdir=infra init
+terraform -chdir=infra apply
+# Set the Terraform IAM key outputs in .env; keep the queue URLs on the localstack hostname.
+docker compose up -d --build --wait
+``` 
 
 React is at `http://localhost`, API at `http://localhost/api/health`. With rootless Docker set `HTTP_PORT=8080` in `.env` and use `http://localhost:8080`.
 Demo users: `alice`, `bob`, `carol`, password `Password123!` (bcrypt cost 10, as seeded in `db/migrations/002_seed.sql`).
